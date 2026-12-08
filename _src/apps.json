@@ -1,5 +1,21 @@
 [
   {
+    "slug": "worldfall",
+    "name": "Worldfall",
+    "status": "soon",
+    "game": true,
+    "page": "/Worldfall/",
+    "privacy": "/Worldfall/privacy.html",
+    "es": {
+      "category": "Juego · Estrategia",
+      "pitch": "Un nuevo juego de estrategia para iPhone y iPad. Próximamente."
+    },
+    "en": {
+      "category": "Game · Strategy",
+      "pitch": "A new strategy game for iPhone and iPad. Coming soon."
+    }
+  },
+  {
     "slug": "linetycoon",
     "name": "The Line Tycoon",
     "status": "soon",

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <title>Support - Worldfall</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6;
+      padding: 2em; max-width: 800px; margin: 0 auto; color: #333; }
+    h1 { font-size: 1.8em; color: #111; }
+    h2 { font-size: 1.2em; margin-top: 1.5em; color: #222; }
+    label { display: block; margin: 14px 0 4px; font-weight: 600; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #bbb; border-radius: 8px; font: inherit; }
+    textarea { min-height: 160px; }
+    button { margin-top: 16px; padding: 12px 22px; border: 0; border-radius: 8px; background: #0066cc; color: #fff; font: inherit; font-weight: 600; }
+    small { color: #666; }
+    a { color: #0066cc; }
+  </style>
+</head>
+<body>
+
+<h1>Worldfall · Support</h1>
+<p>Write to us and we will answer as soon as possible. <small>Escríbenos y te contestaremos lo antes posible.</small></p>
+<p>Inside the game you can also write to us from <strong>Settings → Contact support</strong>.</p>
+
+<!-- El formulario llega al servidor del juego (Cloudflare Worker, ruta /soporte). Si cambia la dirección del servidor, cambiarla aquí. -->
+<form method="post" action="https://api.redpolasapps.fyi/soporte">
+  <label>Your player code (Settings → Account) <small>· optional</small></label>
+  <input name="codigo" maxlength="12" placeholder="WC-1234567">
+  <label>Your email, so we can reply</label>
+  <input name="email" type="email" maxlength="120" required>
+  <label>Reason</label>
+  <select name="motivo">
+    <option value="ayuda">Help</option>
+    <option value="compras">Purchases</option>
+    <option value="denuncia">Report a player</option>
+    <option value="borrar_cuenta">Delete my account</option>
+    <option value="otro">Other</option>
+  </select>
+  <label>Message</label>
+  <textarea name="texto" maxlength="2000" required></textarea>
+  <button type="submit">Send</button>
+</form>
+
+<h2>Frequently asked questions</h2>
+<p><strong>I changed phones. How do I keep my gems and races?</strong> Link your account with Apple or Google in Settings → Account on both phones.</p>
+<p><strong>Someone has an offensive name in the ranking.</strong> Tap the player in the ranking and choose "Report name", or "Hide player" to stop seeing them.</p>
+<p><strong>How do I delete my account?</strong> Choose "Delete my account" above, or use Settings → Account in the game.</p>
+
+<p><a href="privacy.html">Privacy Policy</a> · <a href="https://redpolasapps.fyi">redpolasapps.fyi</a></p>
+</body>
+</html>

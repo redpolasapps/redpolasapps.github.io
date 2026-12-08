@@ -337,9 +337,9 @@ def main():
     home_meta = {
         'image': '/assets/og-home.jpg',
         'es': {'title': 'Redpolas Apps · Apps y juegos para iPhone, iPad y Android',
-               'description': 'Estudio independiente de apps y juegos para iPhone, iPad y Android: The Line Tycoon, Cozy Plants, DogWeight y EyeColor. Soporte, contacto y privacidad.'},
+               'description': 'Estudio independiente de apps y juegos para iPhone, iPad y Android: Worldfall, The Line Tycoon, Cozy Plants, DogWeight y EyeColor. Soporte, contacto y privacidad.'},
         'en': {'title': 'Redpolas Apps · Apps and games for iPhone, iPad and Android',
-               'description': 'Independent studio making apps and games for iPhone, iPad and Android: The Line Tycoon, Cozy Plants, DogWeight and EyeColor. Support, contact and privacy.'},
+               'description': 'Independent studio making apps and games for iPhone, iPad and Android: Worldfall, The Line Tycoon, Cozy Plants, DogWeight and EyeColor. Support, contact and privacy.'},
     }
 
     def home_ld(lang):
@@ -395,12 +395,23 @@ def main():
 
     build_page('linetycoon.html', '/LineTycoon/', '/LineTycoon/en/', lt_meta, {'JSONLD': lt_ld})
 
+    # Worldfall: portada «Próximamente» (la web completa está guardada fuera de este repositorio público,
+    # en Conquista Mundial/tiendas/web (redpolasapps.fyi)/Worldfall_web_completa/)
+    teaser_meta = {
+        'image': '/Worldfall/img/og-proximamente.jpg',
+        'es': {'title': 'Worldfall · Próximamente',
+               'description': 'Worldfall, un nuevo juego de estrategia de Redpolas Apps para iPhone y iPad. Próximamente.'},
+        'en': {'title': 'Worldfall · Coming soon',
+               'description': 'Worldfall, a new strategy game from Redpolas Apps for iPhone and iPad. Coming soon.'},
+    }
+    build_page('worldfall_proximamente.html', '/Worldfall/', '/Worldfall/en/', teaser_meta, {})
+
     landings = json.load(open(os.path.join(SRC, 'landings.json'), encoding='utf-8'))
     for slug, d in landings.items():
         build_landing(slug, d)
 
     # sitemap + robots
-    pages = [('/', '/en/'), ('/LineTycoon/', '/LineTycoon/en/')] + [(f'/{d["folder"]}/', f'/{d["folder"]}/en/') for d in landings.values()]
+    pages = [('/', '/en/'), ('/Worldfall/', '/Worldfall/en/'), ('/LineTycoon/', '/LineTycoon/en/')] + [(f'/{d["folder"]}/', f'/{d["folder"]}/en/') for d in landings.values()]
     urls = []
     for es, en in pages:
         for loc in (es, en):
@@ -412,6 +423,7 @@ def main():
   </url>''')
     for a in apps:
         urls.append(f'  <url>\n    <loc>{SITE + a["privacy"]}</loc>\n  </url>')
+    urls.append(f'  <url>\n    <loc>{SITE}/Worldfall/support.html</loc>\n  </url>')
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

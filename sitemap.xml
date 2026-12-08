@@ -13,6 +13,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://redpolasapps.fyi/en/"/>
   </url>
   <url>
+    <loc>https://redpolasapps.fyi/Worldfall/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://redpolasapps.fyi/Worldfall/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://redpolasapps.fyi/Worldfall/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://redpolasapps.fyi/Worldfall/en/"/>
+  </url>
+  <url>
+    <loc>https://redpolasapps.fyi/Worldfall/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://redpolasapps.fyi/Worldfall/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://redpolasapps.fyi/Worldfall/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://redpolasapps.fyi/Worldfall/en/"/>
+  </url>
+  <url>
     <loc>https://redpolasapps.fyi/LineTycoon/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://redpolasapps.fyi/LineTycoon/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://redpolasapps.fyi/LineTycoon/en/"/>
@@ -61,6 +73,9 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://redpolasapps.fyi/BabyEyeColor/en/"/>
   </url>
   <url>
+    <loc>https://redpolasapps.fyi/Worldfall/privacy.html</loc>
+  </url>
+  <url>
     <loc>https://redpolasapps.fyi/LineTycoon/privacy.html</loc>
   </url>
   <url>
@@ -71,5 +86,8 @@
   </url>
   <url>
     <loc>https://redpolasapps.fyi/BabyEyeColor/privacy.html</loc>
+  </url>
+  <url>
+    <loc>https://redpolasapps.fyi/Worldfall/support.html</loc>
   </url>
 </urlset>
