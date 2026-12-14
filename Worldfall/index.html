@@ -3,87 +3,907 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Worldfall · Próximamente</title>
-<meta name="description" content="Worldfall, un nuevo juego de estrategia de Redpolas Apps para iPhone y iPad. Próximamente.">
+<title>Worldfall: estrategia en tiempo real sobre el mapa del mundo para iPhone y iPad</title>
+<meta name="description" content="Conquista el mapa del mundo real sin turnos ni anuncios. Lidera 13 razas de fantasía y ciencia ficción, lanza drones espía, evoluciona tropas del nivel 1 al 5 y juega sin conexión.">
 <link rel="canonical" href="https://redpolasapps.fyi/Worldfall/">
 <link rel="alternate" hreflang="es" href="https://redpolasapps.fyi/Worldfall/">
 <link rel="alternate" hreflang="en" href="https://redpolasapps.fyi/Worldfall/en/">
 <link rel="alternate" hreflang="x-default" href="https://redpolasapps.fyi/Worldfall/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Redpolas Apps">
-<meta property="og:title" content="Worldfall · Próximamente">
-<meta property="og:description" content="Worldfall, un nuevo juego de estrategia de Redpolas Apps para iPhone y iPad. Próximamente.">
+<meta property="og:title" content="Worldfall: estrategia en tiempo real sobre el mapa del mundo para iPhone y iPad">
+<meta property="og:description" content="Conquista el mapa del mundo real sin turnos ni anuncios. Lidera 13 razas de fantasía y ciencia ficción, lanza drones espía, evoluciona tropas del nivel 1 al 5 y juega sin conexión.">
 <meta property="og:url" content="https://redpolasapps.fyi/Worldfall/">
-<meta property="og:image" content="https://redpolasapps.fyi/Worldfall/img/og-proximamente.jpg">
+<meta property="og:image" content="https://redpolasapps.fyi/Worldfall/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_ES">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Worldfall · Próximamente">
-<meta name="twitter:description" content="Worldfall, un nuevo juego de estrategia de Redpolas Apps para iPhone y iPad. Próximamente.">
-<meta name="twitter:image" content="https://redpolasapps.fyi/Worldfall/img/og-proximamente.jpg">
+<meta name="twitter:title" content="Worldfall: estrategia en tiempo real sobre el mapa del mundo para iPhone y iPad">
+<meta name="twitter:description" content="Conquista el mapa del mundo real sin turnos ni anuncios. Lidera 13 razas de fantasía y ciencia ficción, lanza drones espía, evoluciona tropas del nivel 1 al 5 y juega sin conexión.">
+<meta name="twitter:image" content="https://redpolasapps.fyi/Worldfall/img/og.jpg">
 <meta name="theme-color" content="#070b14">
 <link rel="icon" type="image/png" href="/Worldfall/img/icon.png">
 <link rel="apple-touch-icon" href="/Worldfall/img/apple-touch-icon.png">
+<link rel="preload" as="image" href="/Worldfall/img/shot-es-1.jpg" fetchpriority="high">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Exo+2:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --bg: #070b14;
+    --bg-deep: #04070e;
+    --surface: #0d1424;
+    --surface-2: #121c31;
+    --border: rgba(230, 185, 92, .22);
+    --border-soft: rgba(160, 184, 224, .14);
+    --gold: #e6b95c;
+    --gold-bright: #f8e2a6;
+    --gold-deep: #a97724;
+    --cyan: #38e1f0;
+    --cyan-soft: rgba(56, 225, 240, .14);
+    --purple: #a574ff;
+    --purple-soft: rgba(165, 116, 255, .15);
+    --fire: #f05537;
+    --fire-soft: rgba(240, 85, 55, .16);
+    --ink: #eef2fa;
+    --ink-soft: #a7b3cb;
+    --ink-muted: #7684a1;
+    --serif: "Cinzel", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --body: "Exo 2", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
-    min-height: 100vh; min-height: 100dvh;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-family: "Exo 2", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #eef2fa; text-align: center; -webkit-font-smoothing: antialiased;
-    background:
-      radial-gradient(ellipse 60% 45% at 50% 42%, rgba(230,185,92,.16), transparent 70%),
-      radial-gradient(ellipse 80% 60% at 50% 110%, rgba(56,225,240,.10), transparent 70%),
-      #070b14;
-    padding: 32px max(20px, env(safe-area-inset-right)) 24px max(20px, env(safe-area-inset-left));
+    font-family: var(--body);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
-  body::before {
-    content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .55;
-    background-image:
-      radial-gradient(1px 1px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 78% 12%, #cfe, transparent),
-      radial-gradient(1.5px 1.5px at 30% 72%, #fff, transparent), radial-gradient(1px 1px at 88% 64%, #fff, transparent),
-      radial-gradient(1px 1px at 56% 28%, #fde, transparent), radial-gradient(1.5px 1.5px at 8% 88%, #cff, transparent),
-      radial-gradient(1px 1px at 66% 90%, #fff, transparent), radial-gradient(1px 1px at 44% 8%, #fff, transparent);
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
   }
-  .lang { position: fixed; top: max(16px, env(safe-area-inset-top)); right: 20px; font-size: 14px; color: #a7b3cb; text-decoration: none;
-          border: 1px solid rgba(230,185,92,.3); border-radius: 999px; padding: 6px 14px; }
-  .lang:hover { color: #f8e2a6; }
-  main { position: relative; max-width: 760px; }
-  .logo { width: min(260px, 62vw); height: auto; margin: 0 auto 8px; filter: drop-shadow(0 0 40px rgba(56,225,240,.25)); animation: flota 6s ease-in-out infinite; }
-  @keyframes flota { 50% { transform: translateY(-8px); } }
-  h1 { font-family: "Cinzel", Georgia, serif; font-weight: 800; letter-spacing: .14em; font-size: clamp(40px, 11vw, 84px);
-       background: linear-gradient(180deg, #f8e2a6, #e6b95c 55%, #a97724); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .pronto { font-family: "Cinzel", Georgia, serif; font-weight: 600; letter-spacing: .3em; text-transform: uppercase;
-            font-size: clamp(20px, 5.6vw, 38px); color: #38e1f0; margin: 18px 0 22px; text-shadow: 0 0 24px rgba(56,225,240,.45); }
-  .linea { color: #a7b3cb; font-size: clamp(16px, 4vw, 19px); }
-  footer { position: relative; margin-top: 56px; font-size: 14px; color: #7684a1; }
-  footer a { color: #a7b3cb; text-decoration: none; margin: 0 10px; }
-  footer a:hover { color: #f8e2a6; }
-  @media (prefers-reduced-motion: reduce) { .logo { animation: none; } }
+
+  /* ---------- top bar ---------- */
+  .bar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(7, 11, 20, .82);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid rgba(230, 185, 92, .15);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .bar .wrap {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 62px; gap: 14px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--ink);
+    font-weight: 700; font-size: .98rem; letter-spacing: .01em;
+  }
+  .brand svg {
+    width: 30px; height: 30px; border-radius: 8px;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.2);
+    flex: none;
+  }
+  .top-right { display: flex; align-items: center; gap: 18px; }
+  .top-links { display: flex; gap: 18px; font-size: .88rem; color: var(--ink-soft); }
+  .top-links a { text-decoration: none; transition: color .15s ease; }
+  .top-links a:hover { color: var(--gold-bright); }
+  .langs {
+    display: flex; gap: 4px; padding: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(230, 185, 92, .25);
+  }
+  .langs a {
+    font-size: .76rem; font-weight: 700; letter-spacing: .08em;
+    color: var(--ink-soft); text-decoration: none;
+    padding: 4px 11px; border-radius: 999px;
+    transition: background .15s ease, color .15s ease;
+  }
+  .langs a:hover { color: var(--ink); }
+  .langs a.on {
+    background: linear-gradient(180deg, #f3d285 0%, #c89232 100%);
+    color: #0b0e16;
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: 48px;
+    background:
+      radial-gradient(ellipse 60% 45% at 78% 12%, rgba(56, 225, 240, .16), transparent 62%),
+      radial-gradient(ellipse 55% 45% at 15% 28%, rgba(240, 85, 55, .14), transparent 60%),
+      radial-gradient(ellipse 65% 50% at 50% 80%, rgba(165, 116, 255, .12), transparent 65%),
+      linear-gradient(180deg, #090f1d 0%, var(--bg) 100%);
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(230, 185, 92, .04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(230, 185, 92, .04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 85% 70% at 50% 30%, #000 10%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 30%, #000 10%, transparent 80%);
+  }
+  .hero-grid {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1.12fr .88fr;
+    gap: 44px; align-items: center;
+  }
+  .hero-id {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 22px;
+  }
+  .app-icon {
+    width: 84px; height: 84px; border-radius: 20px; flex: none;
+    border: 1.5px solid rgba(230, 185, 92, .55);
+    box-shadow: 0 0 0 4px rgba(230, 185, 92, .08), 0 14px 32px rgba(0, 0, 0, .65);
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--serif); font-weight: 700; font-size: .78rem;
+    letter-spacing: .16em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .kicker::before, .kicker::after {
+    content: "◆"; font-size: .58rem; color: var(--cyan); opacity: .85;
+  }
+  .hero-subtitle-pill {
+    display: inline-block; margin-top: 6px;
+    font-size: .82rem; font-weight: 600; color: var(--cyan);
+    background: var(--cyan-soft);
+    border: 1px solid rgba(56, 225, 240, .28);
+    padding: 3px 11px; border-radius: 999px;
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 800;
+    font-size: clamp(2.5rem, 6.4vw, 4.35rem);
+    line-height: 1.02; letter-spacing: .04em;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #fff8e4 0%, #f1ca74 58%, #b98229 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 6px 24px rgba(0, 0, 0, .65));
+    text-wrap: balance;
+  }
+  .h1-sub {
+    display: block; margin-top: 8px;
+    font-family: var(--serif); font-weight: 700;
+    font-size: clamp(1.18rem, 2.5vw, 1.75rem);
+    letter-spacing: .06em; text-transform: uppercase;
+    color: var(--ink);
+    -webkit-text-fill-color: var(--ink);
+  }
+  .tagline {
+    font-size: clamp(1.02rem, 1.5vw, 1.16rem);
+    color: var(--ink-soft);
+    margin: 22px 0 28px;
+    max-width: 34em;
+    text-wrap: pretty;
+  }
+
+  /* Store badge */
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .store-badge {
+    display: inline-flex; align-items: center; gap: 13px;
+    background: linear-gradient(180deg, #172033 0%, #0a101d 100%);
+    color: var(--ink); text-decoration: none;
+    border-radius: 14px; padding: 11px 22px 11px 17px;
+    border: 1.5px solid rgba(230, 185, 92, .55);
+    box-shadow: 0 0 24px rgba(230, 185, 92, .12), inset 0 1px 0 rgba(255, 245, 214, .18);
+  }
+  .store-badge svg { width: 27px; height: 27px; fill: var(--gold-bright); flex: none; }
+  .store-badge small {
+    display: block; font-size: .72rem; letter-spacing: .04em;
+    color: var(--gold); text-transform: uppercase; font-weight: 600; line-height: 1.15;
+  }
+  .store-badge strong {
+    display: block; font-size: 1.18rem; font-weight: 700;
+    color: #fff; line-height: 1.15; letter-spacing: -.01em;
+  }
+  .store-badge.soon { cursor: default; }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 18px; border-radius: 12px;
+    font-size: .92rem; font-weight: 600; text-decoration: none;
+    color: var(--ink); background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(160, 184, 224, .22);
+    transition: border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .btn-ghost:hover {
+    border-color: rgba(56, 225, 240, .55);
+    background: rgba(56, 225, 240, .08);
+    color: #fff;
+  }
+
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .chip {
+    font-size: .82rem; font-weight: 600; letter-spacing: .02em;
+    color: var(--ink);
+    background: rgba(18, 28, 49, .85);
+    border: 1px solid var(--border-soft);
+    border-radius: 999px; padding: 5px 13px;
+  }
+  .chip-gold { border-color: rgba(230, 185, 92, .4); color: var(--gold-bright); }
+  .chip-cyan { border-color: rgba(56, 225, 240, .35); color: #bdf6fc; }
+
+  .hero-phone {
+    position: relative; justify-self: center;
+    width: min(310px, 78vw);
+  }
+  .hero-phone::before {
+    content: ""; position: absolute; inset: -18px;
+    border-radius: 44px;
+    background: radial-gradient(circle at 50% 45%, rgba(56, 225, 240, .22), rgba(230, 185, 92, .12) 45%, transparent 72%);
+    filter: blur(22px); z-index: 0; pointer-events: none;
+  }
+  .hero-phone img {
+    position: relative; z-index: 1;
+    border-radius: 30px;
+    border: 2px solid rgba(230, 185, 92, .45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .75), 0 0 0 1px rgba(56, 225, 240, .15);
+  }
+
+  .hero-band {
+    margin-top: 56px; position: relative;
+    border-top: 1px solid rgba(230, 185, 92, .3);
+    border-bottom: 1px solid rgba(230, 185, 92, .3);
+    background: var(--bg-deep);
+  }
+  .hero-band img {
+    width: 100%;
+    height: clamp(165px, 28vw, 390px);
+    object-fit: cover; object-position: center;
+  }
+  .hero-band::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(7,11,20,.32) 0%, transparent 25%, transparent 72%, rgba(7,11,20,.65) 100%);
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: 76px 0; position: relative; }
+  .section-head { max-width: 44em; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--serif); font-weight: 700; font-size: .78rem;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .eyebrow::before {
+    content: ""; width: 24px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .eyebrow::after {
+    content: ""; width: 24px; height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  h2 {
+    font-family: var(--serif); font-weight: 700; text-transform: uppercase;
+    font-size: clamp(1.65rem, 3.8vw, 2.55rem);
+    line-height: 1.1; letter-spacing: .03em;
+    background: linear-gradient(180deg, #fff7e0 0%, #e7be6a 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    margin-bottom: 14px; text-wrap: balance;
+  }
+  .lead { font-size: 1.05rem; color: var(--ink-soft); max-width: 42em; text-wrap: pretty; }
+
+  /* ---------- feature grid ---------- */
+  .features {
+    background:
+      radial-gradient(ellipse 70% 45% at 50% 0%, rgba(56, 225, 240, .06), transparent 65%),
+      linear-gradient(180deg, var(--bg) 0%, #090f1d 100%);
+  }
+  .grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px; margin-top: 34px;
+  }
+  .card {
+    position: relative; min-width: 0;
+    background: linear-gradient(180deg, rgba(19, 29, 50, .9) 0%, rgba(11, 17, 31, .95) 100%);
+    border: 1px solid var(--border-soft);
+    border-radius: 18px; padding: 24px 22px 22px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .card:hover { transform: translateY(-2px); border-color: rgba(230, 185, 92, .38); }
+  .card .ico {
+    width: 46px; height: 46px; border-radius: 12px;
+    display: grid; place-items: center;
+    margin-bottom: 16px; border: 1px solid transparent;
+  }
+  .card .ico svg {
+    width: 22px; height: 22px; fill: none; stroke: currentColor;
+    stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .ico-gold { background: rgba(230, 185, 92, .12); color: var(--gold-bright); border-color: rgba(230, 185, 92, .32); }
+  .ico-cyan { background: var(--cyan-soft); color: var(--cyan); border-color: rgba(56, 225, 240, .34); }
+  .ico-fire { background: var(--fire-soft); color: #ff7c61; border-color: rgba(240, 85, 55, .36); }
+  .ico-purple { background: var(--purple-soft); color: #c4a3ff; border-color: rgba(165, 116, 255, .36); }
+  .card h3 {
+    font-family: var(--serif); font-weight: 700; font-size: 1.05rem;
+    letter-spacing: .03em; text-transform: uppercase;
+    color: var(--ink); margin-bottom: 8px;
+  }
+  .card p { color: var(--ink-soft); font-size: .95rem; }
+
+  /* ---------- factions & resources showcase ---------- */
+  .factions {
+    background:
+      radial-gradient(ellipse 60% 50% at 15% 50%, rgba(165, 116, 255, .13), transparent 65%),
+      radial-gradient(ellipse 55% 50% at 88% 35%, rgba(240, 85, 55, .1), transparent 60%),
+      #060a13;
+    border-top: 1px solid rgba(230, 185, 92, .18);
+    border-bottom: 1px solid rgba(230, 185, 92, .18);
+  }
+  .factions-grid {
+    display: grid; grid-template-columns: .82fr 1.18fr;
+    gap: 44px; align-items: center;
+  }
+  .art-frame {
+    position: relative; border-radius: 22px; overflow: hidden;
+    border: 1.5px solid rgba(230, 185, 92, .4);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .7), 0 0 40px rgba(56, 225, 240, .08);
+    max-width: 380px; margin: 0 auto;
+  }
+  .art-frame img { width: 100%; display: block; }
+  .art-frame::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 62%, rgba(6, 10, 19, .78) 100%);
+  }
+  .crest-row { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .crest { width: 64px; height: auto; filter: drop-shadow(0 0 14px rgba(56, 225, 240, .28)); }
+
+  .race-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .race {
+    font-size: .86rem; font-weight: 600; color: var(--ink);
+    background: rgba(18, 28, 49, .85);
+    border: 1px solid rgba(230, 185, 92, .24);
+    border-radius: 999px; padding: 6px 14px;
+  }
+  .race-sci { border-color: rgba(56, 225, 240, .3); }
+  .race-arc { border-color: rgba(165, 116, 255, .32); }
+  .race-fir { border-color: rgba(240, 85, 55, .34); }
+
+  .resources-box {
+    margin-top: 28px; padding-top: 22px;
+    border-top: 1px solid rgba(160, 184, 224, .14);
+  }
+  .resources-label {
+    font-family: var(--serif); font-size: .78rem; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .resources { display: flex; flex-wrap: wrap; gap: 10px; }
+  .res {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: .86rem; font-weight: 600; color: var(--ink);
+    background: rgba(10, 16, 29, .9);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px; padding: 6px 12px;
+  }
+  .res i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .r-gold i { background: #f2c94c; box-shadow: 0 0 8px #f2c94c; }
+  .r-grain i { background: #c9d956; box-shadow: 0 0 8px #c9d956; }
+  .r-iron i { background: #9db0c9; box-shadow: 0 0 8px #9db0c9; }
+  .r-crystal i { background: #38e1f0; box-shadow: 0 0 8px #38e1f0; }
+  .r-fuel i { background: #f06a38; box-shadow: 0 0 8px #f06a38; }
+
+  /* ---------- screenshots gallery ---------- */
+  .gallery-sec { background: var(--bg); }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 34px;
+  }
+  .shots figure { margin: 0; }
+  .shots img {
+    width: 100%;
+    border-radius: 20px;
+    border: 1.5px solid rgba(230, 185, 92, .3);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .55);
+    background: #0d1424;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .shots img:hover { transform: translateY(-3px); border-color: rgba(56, 225, 240, .55); }
+
+  /* ---------- good to know ---------- */
+  .know-sec {
+    background: linear-gradient(180deg, #090f1d 0%, var(--bg) 100%);
+    border-top: 1px solid rgba(160, 184, 224, .1);
+  }
+  .know {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px; margin-top: 30px;
+  }
+  .know div {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px; padding: 18px; min-width: 0;
+  }
+  .know b {
+    display: block; font-family: var(--serif); font-size: .96rem;
+    letter-spacing: .03em; text-transform: uppercase;
+    color: var(--gold-bright); margin-bottom: 6px;
+  }
+  .know span { color: var(--ink-soft); font-size: .92rem; }
+
+  /* ---------- FAQ ---------- */
+  .faq-list { display: grid; gap: 12px; margin-top: 30px; max-width: 820px; }
+  .faq-list details {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px; padding: 16px 20px;
+    transition: border-color .15s ease;
+  }
+  .faq-list details[open] { border-color: rgba(230, 185, 92, .38); }
+  .faq-list summary {
+    cursor: pointer; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    font-weight: 700; font-size: 1rem; color: var(--ink);
+  }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after {
+    content: "+"; flex: none;
+    width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 1.1rem; font-weight: 600; color: var(--gold);
+    background: rgba(230, 185, 92, .1);
+    border: 1px solid rgba(230, 185, 92, .28);
+  }
+  .faq-list details[open] summary::after { content: "−"; color: var(--cyan); border-color: rgba(56, 225, 240, .4); }
+  .faq-list details p {
+    margin-top: 12px; color: var(--ink-soft); font-size: .95rem;
+    padding-top: 12px; border-top: 1px solid rgba(160, 184, 224, .1);
+  }
+  .faq-list details a { color: var(--cyan); text-underline-offset: 3px; }
+
+  /* ---------- final cta ---------- */
+  .final {
+    text-align: center;
+    background:
+      radial-gradient(ellipse 65% 60% at 50% 0%, rgba(230, 185, 92, .14), transparent 65%),
+      radial-gradient(ellipse 50% 50% at 20% 100%, rgba(165, 116, 255, .14), transparent 65%),
+      radial-gradient(ellipse 50% 50% at 80% 100%, rgba(56, 225, 240, .12), transparent 65%),
+      #060a13;
+    border-top: 1px solid rgba(230, 185, 92, .28);
+  }
+  .final-crest {
+    width: 84px; height: auto; margin: 0 auto 18px;
+    filter: drop-shadow(0 0 18px rgba(230, 185, 92, .3));
+  }
+  .final .lead { margin: 0 auto; }
+  .final .cta-row { justify-content: center; margin-top: 28px; }
+
+  /* ---------- footer ---------- */
+  footer {
+    background: var(--bg-deep);
+    border-top: 1px solid rgba(160, 184, 224, .12);
+    color: var(--ink-muted);
+    padding: 34px 0 calc(34px + env(safe-area-inset-bottom, 0px));
+    font-size: .9rem;
+  }
+  footer .wrap {
+    display: flex; flex-wrap: wrap; gap: 14px 28px;
+    justify-content: space-between; align-items: center;
+  }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  footer a { color: var(--ink); text-decoration: none; font-weight: 600; }
+  footer a:hover { color: var(--gold-bright); text-decoration: underline; text-underline-offset: 3px; }
+  footer .small { font-size: .82rem; color: var(--ink-muted); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px) {
+    .hero { padding-top: 34px; }
+    .hero-grid, .factions-grid { grid-template-columns: 1fr; gap: 34px; }
+    .hero-phone { width: min(290px, 76vw); }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .know { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .shots {
+      display: grid; grid-template-columns: none;
+      grid-auto-flow: column; grid-auto-columns: minmax(195px, 34%);
+      overflow-x: auto; padding: 4px 4px 16px;
+      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    }
+    .shots figure { scroll-snap-align: start; }
+  }
+  @media (max-width: 640px) {
+    .top-links { display: none; }
+    section { padding: 56px 0; }
+    .grid, .know { grid-template-columns: 1fr; }
+    .shots { grid-auto-columns: 66%; gap: 14px; }
+    .app-icon { width: 68px; height: 68px; border-radius: 16px; }
+    .hero-id { gap: 12px; }
+    .kicker { font-size: .68rem; letter-spacing: .1em; gap: 6px; }
+    .hero-subtitle-pill { font-size: .76rem; padding: 3px 9px; }
+    .eyebrow { font-size: .7rem; letter-spacing: .12em; gap: 7px; }
+    .eyebrow::before, .eyebrow::after { width: 14px; flex: none; }
+    .crest { width: 52px; }
+    .art-frame { max-width: 300px; }
+  }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Worldfall: Conquista Mundial", "alternateName": "Worldfall", "description": "Conquista el mapa del mundo real sin turnos ni anuncios. Lidera 13 razas de fantasía y ciencia ficción, lanza drones espía, evoluciona tropas del nivel 1 al 5 y juega sin conexión.", "url": "https://redpolasapps.fyi/Worldfall/", "image": "https://redpolasapps.fyi/Worldfall/img/og.jpg", "screenshot": ["https://redpolasapps.fyi/Worldfall/img/shot-es-1.jpg", "https://redpolasapps.fyi/Worldfall/img/shot-es-2.jpg", "https://redpolasapps.fyi/Worldfall/img/shot-es-3.jpg", "https://redpolasapps.fyi/Worldfall/img/shot-es-4.jpg", "https://redpolasapps.fyi/Worldfall/img/shot-es-5.jpg", "https://redpolasapps.fyi/Worldfall/img/shot-es-6.jpg", "https://redpolasapps.fyi/Worldfall/img/shot-es-7.jpg", "https://redpolasapps.fyi/Worldfall/img/shot-es-8.jpg"], "gamePlatform": ["iPhone", "iPad"], "operatingSystem": "iOS", "applicationCategory": "GameApplication", "genre": ["Strategy", "Real-Time Strategy"], "inLanguage": ["es", "en", "ca", "de", "fr", "it", "ja", "ko", "pt", "ru", "zh-Hant"], "author": {"@type": "Person", "name": "Víctor M. García Ortega"}, "publisher": {"@type": "Organization", "name": "Redpolas Apps", "url": "https://redpolasapps.fyi/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "installUrl": "https://apps.apple.com/app/id6843058626"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Se puede jugar sin conexión a internet?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Worldfall se juega sin conexión en iPhone y iPad. Solo necesitas internet para enviar tus récords al ranking mundial o realizar compras opcionales."}}, {"@type": "Question", "name": "¿Tiene anuncios?", "acceptedAnswer": {"@type": "Answer", "text": "No. El juego no muestra ningún tipo de publicidad ni te rastrea en otras apps o sitios web."}}, {"@type": "Question", "name": "¿Cómo es el mapa y qué recursos hay que gestionar?", "acceptedAnswer": {"@type": "Answer", "text": "Todas las campañas se desarrollan en un único mapa del mundo entero con ciudades reales, metrópolis y zonas de recursos. Tendrás que gestionar cinco recursos: oro, grano, hierro, cristal y combustible."}}, {"@type": "Question", "name": "¿Cómo funciona el ranking mundial?", "acceptedAnswer": {"@type": "Answer", "text": "Al ganar una partida rápida por capitales o una campaña larga de aniquilación total, tu puntuación se calcula con las estadísticas de la campaña y entra en el ranking mundial. No necesitas dar tu correo ni tu nombre real."}}, {"@type": "Question", "name": "¿Cómo contacto con soporte?", "acceptedAnswer": {"@type": "Answer", "text": "Escríbenos desde Ajustes → Contactar con soporte dentro del juego o desde nuestra página de soporte."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Redpolas Apps", "item": "https://redpolasapps.fyi/"}, {"@type": "ListItem", "position": 2, "name": "Worldfall", "item": "https://redpolasapps.fyi/Worldfall/"}]}</script>
 </head>
 <body>
-<a class="lang" href="/Worldfall/en/">English</a>
 
-<main>
-  <img class="logo" src="/Worldfall/img/logo.png" width="320" height="304" alt="Worldfall">
-  <h1>WORLDFALL</h1>
-  <p class="pronto">Próximamente</p>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#e5483b"/><path d="M22 46V24.5c0-1.4 1.1-2.5 2.5-2.5h9.2c5.6 0 9.3 3.3 9.3 8.2 0 3.9-2.4 6.7-6.1 7.7L43.6 46" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="19" r="4.2" fill="#ffd2c9"/></svg>
+      Redpolas Apps
+    </a>
+    <div class="top-right">
+      <nav class="top-links" aria-label="Secciones">
+        <a href="#caracteristicas">Juego</a>
+        <a href="#facciones">Facciones</a>
+        <a href="#capturas">Capturas</a>
+        <a href="#faq">FAQ</a>
+      </nav>
 
-  <p class="linea">Un nuevo juego de estrategia de Redpolas Apps para iPhone y iPad.</p>
+      <nav class="langs" aria-label="Idioma / Language">
+        <a aria-current="page" class="on" href="/Worldfall/">ES</a><a href="/Worldfall/en/" hreflang="en">EN</a>
 
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-id">
+          <img class="app-icon" src="/Worldfall/img/icon.png" alt="Worldfall" width="84" height="84">
+          <div>
+            <div class="kicker">
+              <span>Estrategia en tiempo real</span>
+
+            </div>
+            <div>
+              <span class="hero-subtitle-pill">
+                <span>Un solo mundo · 13 razas · Sin turnos</span>
+
+              </span>
+            </div>
+          </div>
+        </div>
+        <h1>
+          Worldfall
+          <span class="h1-sub">Conquista el mundo real</span>
+
+        </h1>
+        <p class="tagline">
+          <span>Estrategia en tiempo real sobre el mapa del mundo entero, sin turnos y sin anuncios. Lidera 13 razas de fantasía y ciencia ficción, lanza drones espía, evoluciona tus tropas del nivel 1 al 5 y forja pactos o traiciones mientras el planeta nunca se detiene.</span>
+
+        </p>
+        <div class="cta-row">
+          <a class="store-badge" href="https://apps.apple.com/app/id6843058626" aria-label="Descargar en el App Store / Download on the App Store">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.87 2.3 1.15-.05 1.58-.75 2.97-.75 1.39 0 1.78.75 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.68zM14.1 5.86c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.1 1.77-.96 2.82 1.02.08 2.07-.52 2.7-1.28z"/></svg>
+            <span>
+              <small><span>Descárgalo en el</span></small>
+              <strong>App Store</strong>
+            </span>
+          </a>
+          <a class="btn-ghost" href="#capturas">
+            <span>Ver capturas</span>
+
+          </a>
+        </div>
+        <div class="facts">
+          <span class="chip chip-gold"><span>13 facciones</span></span>
+          <span class="chip chip-cyan"><span>Sin anuncios</span></span>
+          <span class="chip"><span>Se juega sin conexión</span></span>
+          <span class="chip">iPhone · iPad</span>
+        </div>
+      </div>
+      <div class="hero-phone">
+        <img src="/Worldfall/img/shot-es-1.jpg" alt="Worldfall en iPhone: mapa del mundo real en tiempo real con ciudades, rutas y facciones" width="506" height="1100" fetchpriority="high">
+
+      </div>
+    </div>
+    <div class="hero-band">
+      <img src="/Worldfall/img/hero.jpg" alt="" width="1600" height="686" loading="lazy">
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features" id="caracteristicas">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span>Cómo se juega</span></p>
+        <h2><span>Guerra en directo sobre todo el planeta</span></h2>
+        <p class="lead">
+          <span>Sin esperar turnos: mientras fortaleces tus fronteras, las demás civilizaciones negocian, construyen y atacan en tiempo real sobre el mismo mapa mundial.</span>
+
+        </p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="ico ico-gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>
+          </div>
+          <h3><span>Un solo mapa mundial</span></h3>
+          <p>
+            <span>Lucha por el control de ciudades reales, metrópolis y zonas de recursos en un único mapa del mundo entero. Mueve ejércitos por tierra, mar y aire, y excava túneles o construye puentes para abrir rutas de invasión.</span>
+
+          </p>
+        </article>
+        <article class="card">
+          <div class="ico ico-cyan" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3><span>Espionaje y táctica</span></h3>
+          <p>
+            <span>Lanza drones espía sobre ciudades enemigas para revelar guarniciones ocultas, murallas y máquinas de asedio. Combina 6 tipos de unidad con ventajas tácticas reales y comprueba tu probabilidad de victoria en vivo antes de atacar.</span>
+
+          </p>
+        </article>
+        <article class="card">
+          <div class="ico ico-fire" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.4 8.5 8 9.8 4.6-1.3 8-4.8 8-9.8V7l-8-4Z"/><path d="M9.5 12.5 12 9l2.5 3.5-2.5 3.5-2.5-3.5Z"/></svg>
+          </div>
+          <h3><span>Tropas del nivel 1 al 5</span></h3>
+          <p>
+            <span>Cada mejora en tu Base transforma el poder y el arte visual de tus tropas del nivel 1 al 5, incluyendo unidades únicas propias de cada facción. Personaliza tu mando con un árbol de habilidades de combate, logística, economía e inteligencia.</span>
+
+          </p>
+        </article>
+        <article class="card">
+          <div class="ico ico-purple" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m11 17 2 2a1.5 1.5 0 0 0 2.1 0l4.9-4.9a2.5 2.5 0 0 0 0-3.5l-1.5-1.5a2.5 2.5 0 0 0-3.5 0L14 10"/><path d="m13 7-2-2a1.5 1.5 0 0 0-2.1 0L4 9.9a2.5 2.5 0 0 0 0 3.5l1.5 1.5a2.5 2.5 0 0 0 3.5 0L10 14"/><path d="m8 12 8 0"/></svg>
+          </div>
+          <h3><span>Pactos, alianzas y traiciones</span></h3>
+          <p>
+            <span>Negocia pactos de no agresión, sella alianzas para sumar capitales o rompe treguas en el momento clave. La IA reacciona a tu expansión y reputación, tejiendo guerras y pactos propios por todo el mapa.</span>
+
+          </p>
+        </article>
+        <article class="card">
+          <div class="ico ico-gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2 4 6.5v11L12 22l8-4.5v-11L12 2Z"/><path d="M12 22V12M20 6.5 12 12 4 6.5"/></svg>
+          </div>
+          <h3><span>Cinco recursos vitales</span></h3>
+          <p>
+            <span>Equilibra tu economía gestionando oro, grano, hierro, cristal y combustible. Conquista ciudades clave, metrópolis y zonas de recursos para financiar reclutamientos, espionaje, obras y mejoras.</span>
+
+          </p>
+        </article>
+        <article class="card">
+          <div class="ico ico-cyan" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+          </div>
+          <h3><span>Ranking mundial y sin anuncios</span></h3>
+          <p>
+            <span>Compite en el ranking mundial tanto en partidas rápidas por capitales como en campañas largas de aniquilación total. Pensado para jugar a tu ritmo en iPhone y iPad, sin anuncios y sin conexión obligatoria.</span>
+
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTIONS & RESOURCES -->
+  <section class="factions" id="facciones">
+    <div class="wrap factions-grid">
+      <div class="art-frame">
+        <img src="/Worldfall/img/portada.jpg" alt="Worldfall: dragones, flotas, ejércitos y tecnología chocando por el planeta" width="680" height="1218" loading="lazy">
+
+      </div>
+      <div>
+        <div class="crest-row">
+          <img class="crest" src="/Worldfall/img/logo.png" alt="" width="64" height="61" loading="lazy">
+          <p class="eyebrow" style="margin-bottom: 0;"><span>Fantasía y ciencia ficción</span></p>
+        </div>
+        <h2><span>13 razas. Un solo mundo.</span></h2>
+        <p class="lead">
+          <span>Cada facción llega al campo de batalla con fortalezas, debilidades, habilidades propias y tropas exclusivas. Desde dragones que cruzan montañas sin depender de puertos hasta ejércitos mecánicos y enjambres imparables. Ya puedes jugar con 8 y cada mes llega una nueva.</span>
+
+        </p>
+        <div class="race-list">
+          <span class="race"><span>Humanos</span></span>
+          <span class="race race-fir"><span>Dracónidos</span></span>
+          <span class="race race-sci"><span>Autómatas</span></span>
+          <span class="race race-sci"><span>Elfos marinos</span></span>
+          <span class="race race-arc"><span>Nigromantes</span></span>
+          <span class="race"><span>Orcos del Norte</span></span>
+          <span class="race race-fir"><span>Gólems de ceniza</span></span>
+          <span class="race race-arc"><span>Sílfides</span></span>
+          <span class="race race-arc"><span>Enjambre</span></span>
+          <span class="race race-sci"><span>Ciberclanes</span></span>
+          <span class="race race-sci"><span>Colonos de Ceres</span></span>
+          <span class="race race-arc"><span>Psiónicos</span></span>
+          <span class="race"><span>Tecnoteocracia</span></span>
+        </div>
+        <div class="resources-box">
+          <div class="resources-label"><span>Los 5 recursos del imperio</span></div>
+          <div class="resources">
+            <span class="res r-gold"><i></i><span>Oro</span></span>
+            <span class="res r-grain"><i></i><span>Grano</span></span>
+            <span class="res r-iron"><i></i><span>Hierro</span></span>
+            <span class="res r-crystal"><i></i><span>Cristal</span></span>
+            <span class="res r-fuel"><i></i><span>Combustible</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <section class="gallery-sec" id="capturas">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span>Galería</span></p>
+        <h2><span>Explora el tablero de mando</span></h2>
+        <p class="lead">
+          <span>Mapa mundial en vivo, informes de espías, planificación de asaltos, evolución visual de tropas, colección de facciones, diplomacia y ranking global.</span>
+
+        </p>
+      </div>
+      <div class="shots">
+        <figure>
+          <img src="/Worldfall/img/shot-es-1.jpg" alt="Conquista el mundo real: mapa en tiempo real con ciudades, túneles y guerras sin turnos" width="506" height="1100" loading="lazy">
+
+        </figure>
+        <figure>
+          <img src="/Worldfall/img/shot-es-2.jpg" alt="Investiga a tus enemigos: drones espía para revelar murallas y tropas ocultas" width="506" height="1100" loading="lazy">
+
+        </figure>
+        <figure>
+          <img src="/Worldfall/img/shot-es-3.jpg" alt="Planifica y ataca: combina unidades y comprueba la probabilidad de victoria en directo" width="506" height="1100" loading="lazy">
+
+        </figure>
+        <figure>
+          <img src="/Worldfall/img/shot-es-4.jpg" alt="Evoluciona tus tropas del nivel 1 al 5 con arte mejorado y unidades únicas" width="506" height="1100" loading="lazy">
+
+        </figure>
+        <figure>
+          <img src="/Worldfall/img/shot-es-5.jpg" alt="Elige tu facción: colección de 13 razas con atributos y poderes propios" width="506" height="1100" loading="lazy">
+
+        </figure>
+        <figure>
+          <img src="/Worldfall/img/shot-es-6.jpg" alt="Pacta, traiciona y domina: diplomacia, reputación y árbol de habilidades" width="506" height="1100" loading="lazy">
+
+        </figure>
+        <figure>
+          <img src="/Worldfall/img/shot-es-7.jpg" alt="Domina el planeta: resumen de victoria imperial y puntuación de campaña" width="506" height="1100" loading="lazy">
+
+        </figure>
+        <figure>
+          <img src="/Worldfall/img/shot-es-8.jpg" alt="Sube al ranking mundial en partida rápida por capitales o partida larga" width="506" height="1100" loading="lazy">
+
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOOD TO KNOW -->
+  <section class="know-sec">
+    <div class="wrap">
+      <p class="eyebrow"><span>A tener en cuenta</span></p>
+      <h2><span>Diseñado para jugar a tu ritmo</span></h2>
+      <div class="know">
+        <div>
+          <b><span>Sin anuncios</span></b>
+          <span><span>Sin banners ni vídeos obligatorios. Sin rastreo entre aplicaciones.</span></span>
+        </div>
+        <div>
+          <b><span>Sin conexión</span></b>
+          <span><span>Juega campañas enteras sin internet. Al reconectar puedes subir tu puntuación al ranking.</span></span>
+        </div>
+        <div>
+          <b><span>iPhone y iPad</span></b>
+          <span><span>Partidas rápidas por capitales o campañas largas de aniquilación total en un solo jugador.</span></span>
+        </div>
+        <div>
+          <b><span>11 idiomas</span></b>
+          <span><span>Español, inglés, catalán, francés, alemán, italiano, portugués, ruso, japonés, coreano y chino tradicional.</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <p class="eyebrow"><span>Dudas rápidas</span></p>
+      <h2><span>Preguntas frecuentes</span></h2>
+      <div class="faq-list">
+        <details>
+          <summary><span>¿Se puede jugar sin conexión a internet?</span></summary>
+          <p>
+            <span>Sí. Worldfall se juega sin conexión en iPhone y iPad. Solo necesitas internet para enviar tus récords al ranking mundial o realizar compras opcionales.</span>
+
+          </p>
+        </details>
+        <details>
+          <summary><span>¿Tiene anuncios?</span></summary>
+          <p>
+            <span>No. El juego no muestra ningún tipo de publicidad ni te rastrea en otras apps o sitios web.</span>
+
+          </p>
+        </details>
+        <details>
+          <summary><span>¿Cómo es el mapa y qué recursos hay que gestionar?</span></summary>
+          <p>
+            <span>Todas las campañas se desarrollan en un único mapa del mundo entero con ciudades reales, metrópolis y zonas de recursos. Tendrás que gestionar cinco recursos: oro, grano, hierro, cristal y combustible.</span>
+
+          </p>
+        </details>
+        <details>
+          <summary><span>¿Cómo funciona el ranking mundial?</span></summary>
+          <p>
+            <span>Al ganar una partida rápida por capitales o una campaña larga de aniquilación total, tu puntuación se calcula con las estadísticas de la campaña y entra en el ranking mundial. No necesitas dar tu correo ni tu nombre real.</span>
+
+          </p>
+        </details>
+        <details>
+          <summary><span>¿Cómo contacto con soporte?</span></summary>
+          <p>
+            <span>Escríbenos desde Ajustes → Contactar con soporte dentro del juego o desde nuestra <a href="/Worldfall/support.html">página de soporte</a>.</span>
+
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="wrap">
+      <img class="final-crest" src="/Worldfall/img/logo.png" alt="" width="84" height="80" loading="lazy">
+      <h2><span>El mundo espera a su conquistador</span></h2>
+      <p class="lead">
+        <span>Worldfall ya está disponible gratis para iPhone y iPad. Lidera tu facción en tiempo real.</span>
+
+      </p>
+      <div class="cta-row">
+        <a class="store-badge" href="https://apps.apple.com/app/id6843058626" aria-label="Descargar en el App Store / Download on the App Store">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.87 2.3 1.15-.05 1.58-.75 2.97-.75 1.39 0 1.78.75 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.68zM14.1 5.86c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.1 1.77-.96 2.82 1.02.08 2.07-.52 2.7-1.28z"/></svg>
+          <span>
+            <small><span>Descárgalo en el</span></small>
+            <strong>App Store</strong>
+          </span>
+        </a>
+        <a class="btn-ghost" href="/Worldfall/support.html"><span>Soporte</span></a>
+        <a class="btn-ghost" href="/Worldfall/privacy.html"><span>Privacidad</span></a>
+      </div>
+    </div>
+  </section>
 </main>
+
 <footer>
-  <a href="/Worldfall/privacy.html">Privacidad</a>
-  <a href="/Worldfall/support.html">Soporte</a>
-  <a href="/">Redpolas Apps</a>
+  <div class="wrap">
+    <nav>
+      <a href="/Worldfall/privacy.html"><span>Política de privacidad</span></a>
+      <a href="/Worldfall/support.html"><span>Soporte</span></a>
+      <a href="/"><span>Más apps</span></a>
+    </nav>
+    <div class="small">
+      © 2026 Víctor M. García Ortega · Redpolas Apps
+    </div>
+  </div>
 </footer>
+
 </body>
 </html>

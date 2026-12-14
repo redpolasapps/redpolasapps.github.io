@@ -395,16 +395,94 @@ def main():
 
     build_page('linetycoon.html', '/LineTycoon/', '/LineTycoon/en/', lt_meta, {'JSONLD': lt_ld})
 
-    # Worldfall: portada «Próximamente» (la web completa está guardada fuera de este repositorio público,
-    # en Conquista Mundial/tiendas/web (redpolasapps.fyi)/Worldfall_web_completa/)
-    teaser_meta = {
-        'image': '/Worldfall/img/og-proximamente.jpg',
-        'es': {'title': 'Worldfall · Próximamente',
-               'description': 'Worldfall, un nuevo juego de estrategia de Redpolas Apps para iPhone y iPad. Próximamente.'},
-        'en': {'title': 'Worldfall · Coming soon',
-               'description': 'Worldfall, a new strategy game from Redpolas Apps for iPhone and iPad. Coming soon.'},
+    WORLDFALL_PUBLICO = True  # publicado en el App Store el 14-12-2026
+    # Worldfall
+    wf = next(a for a in apps if a['slug'] == 'worldfall')
+    wf_meta = {
+        'image': '/Worldfall/img/og.jpg',
+        'es': {'title': 'Worldfall: estrategia en tiempo real sobre el mapa del mundo para iPhone y iPad',
+               'description': 'Conquista el mapa del mundo real sin turnos ni anuncios. Lidera 13 razas de fantasía y ciencia ficción, lanza drones espía, evoluciona tropas del nivel 1 al 5 y juega sin conexión.'},
+        'en': {'title': 'Worldfall: real-time grand strategy on the real world map for iPhone and iPad',
+               'description': 'Conquer the real world map in real time with no turns and no ads. Command 13 fantasy & sci-fi factions, deploy spy drones, evolve troops from level 1 to 5, and play offline.'},
     }
-    build_page('worldfall_proximamente.html', '/Worldfall/', '/Worldfall/en/', teaser_meta, {})
+    wf_faqs = {
+        'es': [
+            ('¿Se puede jugar sin conexión a internet?',
+             'Sí. Worldfall se juega sin conexión en iPhone y iPad. Solo necesitas internet para enviar tus récords al ranking mundial o realizar compras opcionales.'),
+            ('¿Tiene anuncios?',
+             'No. El juego no muestra ningún tipo de publicidad ni te rastrea en otras apps o sitios web.'),
+            ('¿Cómo es el mapa y qué recursos hay que gestionar?',
+             'Todas las campañas se desarrollan en un único mapa del mundo entero con ciudades reales, metrópolis y zonas de recursos. Tendrás que gestionar cinco recursos: oro, grano, hierro, cristal y combustible.'),
+            ('¿Cómo funciona el ranking mundial?',
+             'Al ganar una partida rápida por capitales o una campaña larga de aniquilación total, tu puntuación se calcula con las estadísticas de la campaña y entra en el ranking mundial. No necesitas dar tu correo ni tu nombre real.'),
+            ('¿Cómo contacto con soporte?',
+             'Escríbenos desde Ajustes → Contactar con soporte dentro del juego o desde nuestra página de soporte.'),
+        ],
+        'en': [
+            ('Can I play without an internet connection?',
+             'Yes. Worldfall plays offline on iPhone and iPad. You only need a connection to post records to the global leaderboard or make optional purchases.'),
+            ('Does Worldfall have ads?',
+             'No. The game shows zero advertisements and does not track you across other apps or websites.'),
+            ('What is the map like and which resources do I manage?',
+             'Every campaign takes place on a single map of the entire world with real cities, metropolises, and resource zones. You manage five resources: gold, grain, iron, crystal, and fuel.'),
+            ('How does the global ranking work?',
+             'When you win a fast capital-rush match or a long total-annihilation campaign, your score is calculated from your campaign stats and entered on the global leaderboard. No email or real name is required.'),
+            ('How do I contact support?',
+             'Write to us from Settings → Contact support in the game, or through our support page.'),
+        ],
+    }
+
+    def wf_ld(lang):
+        m = wf_meta[lang]
+        base = SITE + ('/Worldfall/' if lang == 'es' else '/Worldfall/en/')
+        game = {
+            '@context': 'https://schema.org', '@type': 'VideoGame',
+            'name': 'Worldfall: Conquista Mundial' if lang == 'es' else 'Worldfall: World Conquest',
+            'alternateName': 'Worldfall',
+            'description': m['description'], 'url': base,
+            'image': SITE + '/Worldfall/img/og.jpg',
+            'screenshot': [f'{SITE}/Worldfall/img/shot-{lang}-{i}.jpg' for i in range(1, 9)],
+            'gamePlatform': ['iPhone', 'iPad'], 'operatingSystem': 'iOS',
+            'applicationCategory': 'GameApplication', 'genre': ['Strategy', 'Real-Time Strategy'],
+            'inLanguage': ['es', 'en', 'ca', 'de', 'fr', 'it', 'ja', 'ko', 'pt', 'ru', 'zh-Hant'],
+            'author': {'@type': 'Person', 'name': 'Víctor M. García Ortega'},
+            'publisher': {'@type': 'Organization', 'name': 'Redpolas Apps', 'url': SITE + '/'},
+            'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'},
+        }
+        if wf.get('status') == 'live' and wf.get('appStoreId'):
+            game['installUrl'] = f"https://apps.apple.com/app/id{wf['appStoreId']}"
+        faq = {
+            '@context': 'https://schema.org', '@type': 'FAQPage',
+            'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in wf_faqs[lang]],
+        }
+        crumbs = {
+            '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'Redpolas Apps', 'item': SITE + ('/' if lang == 'es' else '/en/')},
+                {'@type': 'ListItem', 'position': 2, 'name': 'Worldfall', 'item': base},
+            ],
+        }
+        return '\n'.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (game, faq, crumbs))
+
+    img_dir = os.path.join(ROOT, 'Worldfall', 'img')
+    if WORLDFALL_PUBLICO:
+        import shutil
+        for f in os.listdir(os.path.join(SRC, 'worldfall_img')):
+            shutil.copy2(os.path.join(SRC, 'worldfall_img', f), img_dir)
+        build_page('worldfall.html', '/Worldfall/', '/Worldfall/en/', wf_meta, {'JSONLD': wf_ld})
+    else:
+        # nada de capturas ni detalles en la carpeta pública
+        for f in os.listdir(os.path.join(SRC, 'worldfall_img')):
+            if os.path.exists(os.path.join(img_dir, f)):
+                os.remove(os.path.join(img_dir, f))
+        teaser_meta = {
+            'image': '/Worldfall/img/og-proximamente.jpg',
+            'es': {'title': 'Worldfall · Próximamente',
+                   'description': 'Worldfall, un nuevo juego de estrategia de Redpolas Apps para iPhone y iPad. Próximamente.'},
+            'en': {'title': 'Worldfall · Coming soon',
+                   'description': 'Worldfall, a new strategy game from Redpolas Apps for iPhone and iPad. Coming soon.'},
+        }
+        build_page('worldfall_proximamente.html', '/Worldfall/', '/Worldfall/en/', teaser_meta, {})
 
     landings = json.load(open(os.path.join(SRC, 'landings.json'), encoding='utf-8'))
     for slug, d in landings.items():

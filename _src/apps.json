@@ -2,18 +2,19 @@
   {
     "slug": "worldfall",
     "name": "Worldfall",
-    "status": "soon",
+    "status": "live",
     "game": true,
     "page": "/Worldfall/",
     "privacy": "/Worldfall/privacy.html",
     "es": {
       "category": "Juego · Estrategia",
-      "pitch": "Un nuevo juego de estrategia para iPhone y iPad. Próximamente."
+      "pitch": "Estrategia en tiempo real sobre el mapa del mundo real: conquista ciudades con tu facción, sin turnos ni anuncios."
     },
     "en": {
       "category": "Game · Strategy",
-      "pitch": "A new strategy game for iPhone and iPad. Coming soon."
-    }
+      "pitch": "Real-time strategy on the real world map: conquer cities with your faction, no turns and no ads."
+    },
+    "appStoreId": "6843058626"
   },
   {
     "slug": "linetycoon",
