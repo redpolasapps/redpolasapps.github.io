@@ -105,7 +105,7 @@ def app_cards(apps, lang):
         t = a[lang]
         live = bool(a.get('appStoreId')) and a.get('status') == 'live'
         store = f"https://apps.apple.com/{'es' if lang == 'es' else 'us'}/app/id{a['appStoreId']}" if live else None
-        badge = (f'<span class="tag tag-new">{"Muy pronto" if lang == "es" else "Coming soon"}</span>' if a.get('status') == 'soon'
+        badge = (f'<span class="tag tag-new">{("iPhone: muy pronto" if lang == "es" else "iPhone: coming soon") if a.get("web") else "Muy pronto" if lang == "es" else "Coming soon"}</span>' if a.get('status') == 'soon'
                  else '')
         links = []
         if a.get('page'):
@@ -115,6 +115,9 @@ def app_cards(apps, lang):
             links.append(f'<a class="btn {"btn-ghost" if a.get("page") else "btn-primary"}" href="{e(store)}" rel="noopener">'
                          f'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.87 2.3 1.15-.05 1.58-.75 2.97-.75 1.39 0 1.78.75 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.68zM14.1 5.86c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.1 1.77-.96 2.82 1.02.08 2.07-.52 2.7-1.28z"/></svg>'
                          f'App Store</a>')
+        if a.get('web'):
+            links.append(f'<a class="btn {"btn-ghost" if live or a.get("page") else "btn-primary"}" href="{e(a["web"])}?lang={lang}">'
+                         f'{"Jugar en la web" if lang == "es" else "Play on the web"}</a>')
         if a.get('playStore'):
             hl = 'es' if lang == 'es' else 'en'
             links.append(f'<a class="btn btn-ghost" href="{e(a["playStore"])}&amp;hl={hl}" rel="noopener">'
@@ -155,6 +158,10 @@ def apps_jsonld(apps, lang):
             app['sameAs'] = [a['playStore']]
         if a.get('status') == 'live' and a.get('appStoreId'):
             app['url'] = f"https://apps.apple.com/app/id{a['appStoreId']}"
+            app['offers'] = {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}
+        elif a.get('web'):
+            app['url'] = a['web']
+            app['operatingSystem'] = 'Web, iOS'
             app['offers'] = {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}
         elif a.get('page'):
             app['url'] = SITE + a['page']

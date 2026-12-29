@@ -15,7 +15,7 @@ Cada fuente se escribe una vez con los dos idiomas: lo que lleva `lang="es"` sol
 ## Añadir una app
 
 1. Icono de 256×256 en `assets/icons/<slug>.png`.
-2. Su entrada en `_src/apps.json` (`status`: `live` o `soon`; `appStoreId`; `privacy`; textos `es`/`en`).
+2. Su entrada en `_src/apps.json` (`status`: `live` o `soon`; `appStoreId`; `web` si se juega en una web; `privacy`; textos `es`/`en`).
 3. Su política de privacidad en `/<Carpeta>/privacy.html`.
 4. `python3 _src/build.py`, commit y push.
 

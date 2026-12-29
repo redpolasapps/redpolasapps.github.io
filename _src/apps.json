@@ -34,6 +34,22 @@
     }
   },
   {
+    "slug": "zombieradar",
+    "name": "Zombie Radar",
+    "status": "soon",
+    "game": true,
+    "web": "https://zombie.cloud.run/",
+    "privacy": "/ZombieRadar/privacy.html",
+    "es": {
+      "category": "Juego · Supervivencia",
+      "pitch": "¿Cuánto durarías en tu calle si hubiera un apocalipsis zombi? Pon dónde estás y lee tu historia, con los sitios reales de tu barrio."
+    },
+    "en": {
+      "category": "Game · Survival",
+      "pitch": "How long would you last on your street in a zombie apocalypse? Say where you are and read your story, set in the real places around you."
+    }
+  },
+  {
     "slug": "cozyplants",
     "name": "Cozy Plants: Idle Garden",
     "status": "live",
